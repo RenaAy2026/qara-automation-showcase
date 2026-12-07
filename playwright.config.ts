@@ -34,23 +34,34 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+     /* API tests: no browser needed, so they run once */
+    {
+      name: 'api',
+      testDir: './tests/api',
+    },
+
+    /* UI tests: run on every browser below */
     {
       name: 'chromium',
+      testDir: './tests/ui',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'webkit',
+      testDir: './tests/ui',
       use: { ...devices['Desktop Safari'] },
     },
 
     /* Test against mobile viewports. */
     {
       name: 'Mobile Chrome',
+      testDir: './tests/ui',
       use: { ...devices['Pixel 5'] },
     },
     {
       name: 'Mobile Safari',
+      testDir: './tests/ui',
       use: { ...devices['iPhone 12'] },
     },
 

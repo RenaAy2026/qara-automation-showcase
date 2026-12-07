@@ -13,7 +13,7 @@ Tests are tagged `@smoke` (quick checks of key flows) and `@regression` (broader
 
 ## Browsers and devices
 
-The suite runs in four projects: Chromium and WebKit on desktop, plus Pixel 5 and iPhone 12 mobile emulation. The mobile projects use browser emulation, not real devices.
+UI tests run in four browser projects: Chromium and WebKit on desktop, plus Pixel 5 and iPhone 12 mobile emulation. The mobile projects use browser emulation, not real devices. API tests run once in a separate `api` project, because they don't use a browser.
 
 ## Tech
 
@@ -34,7 +34,7 @@ npx playwright install
 ## Running the tests
 
 ```bash
-# Run everything in all four projects
+# Run everything (API tests once, UI tests in all four browser projects)
 npx playwright test
 
 # Run only the quick smoke tests
