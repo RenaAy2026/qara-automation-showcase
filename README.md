@@ -19,6 +19,16 @@ UI tests run in four browser projects: Chromium and WebKit on desktop, plus Pixe
 
 Playwright, TypeScript, Node.js, GitHub Actions.
 
+## Project structure
+
+```
+pages/                Page Object Model classes (LoginPage, InventoryPage, CheckoutPage)
+tests/ui/             UI tests for Sauce Demo (login, shopping, checkout, problem_user defects)
+tests/api/            API tests for Restful-Booker (create, fetch, update, delete)
+docs/                 Test strategy, bug reports and AI workflow notes
+.github/workflows/    GitHub Actions workflows (Playwright tests, Claude code review)
+playwright.config.ts  Browser projects, reporters and test settings
+```
 
 ## Getting started
 
@@ -49,8 +59,23 @@ npx playwright show-report
 
 ## Continuous integration
 
-Every push triggers the GitHub Actions workflow in `.github/workflows/playwright.yml`, which installs the project, runs the tests, and reports pass or fail.
+The GitHub Actions workflow in `.github/workflows/playwright.yml` installs the project, runs the tests, and reports pass or fail:
 
+- **Every push** to `main` runs the full test suite.
+- **Every pull request** runs only the `@smoke` tests, so checks stay fast.
+- **Once a week (Monday)** the full test suite runs on a schedule.
+- It can also be started by hand from the Actions tab.
+
+The HTML report from each run is saved as a downloadable artifact for 30 days.
+
+## AI code review
+
+Two GitHub Actions workflows use [Claude Code](https://github.com/anthropics/claude-code-action) to support reviews:
+
+- `claude-code-review.yml` reviews every pull request automatically and leaves inline comments on the changes.
+- `claude.yml` responds when someone mentions `@claude` in an issue, a pull request comment or a review.
+
+AI review is an extra check that supports human review; it does not replace it.
 
 ## Documentation
 
@@ -58,4 +83,6 @@ Every push triggers the GitHub Actions workflow in `.github/workflows/playwright
 - [Bug reports](docs/BUG_REPORTS.md): two defects found in Sauce Demo's `problem_user` account, with steps, evidence and a `standard_user` control check
 - [AI-assisted workflow](docs/AI_WORKFLOW.md): how AI was used to draft tests, and real examples of what I had to fix
 
-The full test suite also runs automatically once a week (Monday) on a schedule.
+## About me
+
+Renaay Amet: QA Engineer with 9+ years in software testing, including banking applications and a cloud SaaS supply chain app (web and Android), where I led the QA team. Connect with me on [LinkedIn](https://www.linkedin.com/in/renaay-amet-41b005389).
