@@ -1,24 +1,16 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-import { InventoryPage } from '../../pages/InventoryPage';
+import { test, expect } from '../../fixtures/test-fixtures';
 
 test.describe('Shopping', () => {
-  let inventoryPage: InventoryPage;
-
-  test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    inventoryPage = new InventoryPage(page);
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
-    await expect(page).toHaveURL(/inventory/);
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('standard_user');
   });
 
-  test('adding one item shows 1 in the cart @smoke', async () => {
+  test('adding one item shows 1 in the cart @smoke', async ({ inventoryPage }) => {
     await inventoryPage.addToCart('sauce-labs-backpack');
     await inventoryPage.expectCartCount(1);
   });
 
-  test('removing an item updates the cart count @regression', async () => {
+  test('removing an item updates the cart count @regression', async ({ inventoryPage }) => {
     await inventoryPage.addToCart('sauce-labs-backpack');
     await inventoryPage.addToCart('sauce-labs-bike-light');
     await inventoryPage.expectCartCount(2);
@@ -26,7 +18,7 @@ test.describe('Shopping', () => {
     await inventoryPage.expectCartCount(1);
   });
 
-  test('sorting low to high orders prices correctly @regression', async () => {
+  test('sorting low to high orders prices correctly @regression', async ({ inventoryPage }) => {
     await inventoryPage.sortBy('lohi');
     const prices = await inventoryPage.getPrices();
     expect(prices.length).toBeGreaterThan(0);
